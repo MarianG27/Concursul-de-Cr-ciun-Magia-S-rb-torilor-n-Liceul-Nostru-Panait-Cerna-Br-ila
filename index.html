@@ -15,6 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Great+Vibes&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="concurs.css">
 </head>
 <body>
   <canvas id="snow" aria-hidden="true"></canvas>
@@ -42,8 +43,14 @@
              fetchpriority="high">
       </div>
       <p class="intro">Dragi elevi și profesori diriginți, transformați sala voastră de clasă într-un colț de poveste și câștigați titlul de <strong>„Cea mai frumos ornată clasă a liceului”</strong>!</p>
-      <a class="cta" href="#calendar">Vezi calendarul <span aria-hidden="true">↓</span></a>
+      <div class="cta-row">
+        <a class="cta-gold" href="vot.html"><span class="star" aria-hidden="true">⭐</span> Votează clasa preferată</a>
+        <a class="cta" href="#anunturi">Anunțuri importante <span aria-hidden="true">↓</span></a>
+      </div>
     </section>
+
+    <!-- CÂȘTIGĂTOR (apare automat după validarea și publicarea rezultatelor) -->
+    <section class="section winner" id="castigator" hidden aria-live="polite"></section>
 
     <!-- COUNTDOWN -->
     <section class="countdown reveal" aria-live="polite">
@@ -54,6 +61,80 @@
         <div><b id="cd-h">0</b><span>ore</span></div>
         <div><b id="cd-m">0</b><span>min</span></div>
         <div><b id="cd-s">0</b><span>sec</span></div>
+      </div>
+    </section>
+
+    <!-- ANUNȚURI IMPORTANTE -->
+    <section class="section announce reveal" id="anunturi">
+      <h2><span aria-hidden="true">✦</span> Anunțuri importante <span aria-hidden="true">✦</span></h2>
+      <div class="announce-banner">
+        <span class="kicker">Ediția I · Concursul de Crăciun</span>
+        <p>Concursul <strong>„Cea mai frumos ornată clasă”</strong> a intrat în</p>
+        <span class="straight">linie dreaptă!</span>
+      </div>
+      <div class="info-grid">
+        <article class="info-card">
+          <div class="ic" aria-hidden="true">🎄</div>
+          <div><h3>Termen ornare</h3>
+            <span class="big">15.12.2026</span>
+            <p>Ornarea claselor trebuie finalizată până la această dată.</p></div>
+        </article>
+        <article class="info-card">
+          <div class="ic" aria-hidden="true">⏰</div>
+          <div><h3>Începe jurizarea</h3>
+            <span class="big">16.12.2026 <small>ORA 10:00</small></span>
+            <p>Juriul vizitează pe rând clasele participante.</p></div>
+        </article>
+        <article class="info-card">
+          <div class="ic" aria-hidden="true">🎤</div>
+          <div><h3>Prezentarea clasei</h3>
+            <span class="big">3–5 minute</span>
+            <p>În fiecare clasă participantă trebuie să fie prezenți reprezentanți ai elevilor, care să realizeze prezentarea.</p></div>
+        </article>
+        <article class="info-card">
+          <div class="ic" aria-hidden="true">📋</div>
+          <div><h3>Criteriu de jurizare</h3>
+            <span class="big">Prezentarea contează</span>
+            <p>Prezentarea clasei ornate de Crăciun reprezintă unul dintre criteriile de jurizare.</p></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- CLASELE PARTICIPANTE -->
+    <section class="section reveal" id="clase">
+      <h2><span aria-hidden="true">✦</span> Clasele participante <span aria-hidden="true">✦</span></h2>
+      <div class="xtree" role="group" aria-label="Cele 10 clase înscrise, ca globuri în brad">
+        <span class="xtree-star" aria-hidden="true">★</span>
+        <div class="xtree-body">
+          <span class="tw" style="top:24%;left:44%" aria-hidden="true"></span>
+          <span class="tw" style="top:52%;left:30%" aria-hidden="true"></span>
+          <span class="tw" style="top:47%;left:66%" aria-hidden="true"></span>
+          <span class="tw" style="top:74%;left:22%" aria-hidden="true"></span>
+          <span class="tw" style="top:70%;left:56%" aria-hidden="true"></span>
+          <span class="tw" style="top:93%;left:40%" aria-hidden="true"></span>
+          <span class="tw" style="top:91%;left:80%" aria-hidden="true"></span>
+          <ul class="tree-row">
+            <li class="bauble b-purple"><span class="cap"></span><span class="ball">IX D</span></li>
+          </ul>
+          <ul class="tree-row">
+            <li class="bauble b-red"><span class="cap"></span><span class="ball">IX A</span></li>
+            <li class="bauble b-green"><span class="cap"></span><span class="ball">X B</span></li>
+          </ul>
+          <ul class="tree-row">
+            <li class="bauble b-green"><span class="cap"></span><span class="ball">IX B</span></li>
+            <li class="bauble b-purple"><span class="cap"></span><span class="ball">X D</span></li>
+            <li class="bauble b-blue"><span class="cap"></span><span class="ball">X C</span></li>
+          </ul>
+          <ul class="tree-row">
+            <li class="bauble b-purple"><span class="cap"></span><span class="ball">XII D</span></li>
+            <li class="bauble b-red"><span class="cap"></span><span class="ball">XI A</span></li>
+            <li class="bauble b-blue"><span class="cap"></span><span class="ball">XI C</span></li>
+            <li class="bauble b-purple"><span class="cap"></span><span class="ball">XI D</span></li>
+          </ul>
+        </div>
+        <div class="xtree-base" aria-hidden="true">
+          <span class="gift">🎁</span><span class="trunk"></span><span class="gift">🎁</span>
+        </div>
       </div>
     </section>
 
@@ -84,6 +165,7 @@
           <div class="event-body">
             <strong class="date">16–17 Decembrie</strong>
             <p>Vizita juriului și evaluarea claselor</p>
+            <small>Jurizarea începe pe 16 decembrie, la ora 10:00. Votul online: 16 dec., 08:00 – 17 dec., 20:00.</small>
           </div>
           <span class="badge" aria-hidden="true"></span>
         </li>
@@ -120,7 +202,7 @@
         <article class="rule">
           <div class="rule-num" aria-hidden="true">04</div>
           <div><h3>Prezentarea</h3>
-          <p>La venirea juriului, aveți la dispoziție maximum 2 minute pentru a vă prezenta conceptul.</p></div>
+          <p>La venirea juriului, reprezentanții elevilor prezintă clasa ornată în 3–5 minute. Prezentarea este unul dintre criteriile de jurizare.</p></div>
         </article>
       </div>
     </section>
@@ -141,9 +223,13 @@
           <div class="medal" aria-hidden="true">🚪</div>
           <div><strong>Mențiunea „Cea mai originală ușă”</strong><p>Voucher VIP – Ziua fără uniformă / Dress Code Tematic (Christmas Sweater Day).</p></div>
         </article>
-        <article class="prize">
+        <article class="prize prize-pop" id="popularitate">
           <div class="medal" aria-hidden="true">⭐</div>
-          <div><strong>Premiul de popularitate</strong><p>Votat pe pagina de Facebook a liceului. Voucher VIP – O oră de dirigenție Movie &amp; Chill, cu film și gustări.</p></div>
+          <div><strong>Premiul de popularitate</strong><p>Votat online, direct pe acest site, cu contul Google (un singur vot pe cont). Voucher VIP – O oră de dirigenție Movie &amp; Chill, cu film și gustări.</p></div>
+          <div class="prize-actions">
+            <a class="cta-gold" href="vot.html"><span class="star" aria-hidden="true">⭐</span> Mergi la votare</a>
+            <span class="vote-chip" id="vote-chip" hidden><span class="dot"></span><span id="vote-chip-text"></span></span>
+          </div>
         </article>
       </div>
     </section>
@@ -175,5 +261,25 @@
   </div>
 
   <script src="script.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="concurs.js"></script>
+  <script>
+  /* Starea votării + câștigătorul pe pagina principală */
+  (async function () {
+    const K = window.Concurs; if (!K || !K.sb) return;
+    const st = await K.getState(); if (!st) return;
+    if (st.winner) await K.renderWinner(document.getElementById('castigator'), st);
+    const chip = document.getElementById('vote-chip'), txt = document.getElementById('vote-chip-text');
+    function upd() {
+      const s = K.statusAt(st); chip.hidden = false; chip.className = 'vote-chip ' + s;
+      if (st.winner) txt.textContent = 'Câștigătorul a fost anunțat! 🏆';
+      else if (s === 'before') { const t = K.splitTime(new Date(st.vote_start) - K.serverNow()); txt.textContent = `Votarea începe în ${t.d ? t.d + 'z ' : ''}${t.h}:${t.m}:${t.s}`; }
+      else if (s === 'open') txt.textContent = 'Votarea este deschisă acum';
+      else txt.textContent = 'Votarea s-a încheiat · rezultatele urmează să fie validate';
+    }
+    upd(); setInterval(upd, 1000);
+  })();
+  </script>
 </body>
 </html>

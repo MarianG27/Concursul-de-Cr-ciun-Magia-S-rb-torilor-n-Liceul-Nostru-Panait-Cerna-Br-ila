@@ -70,6 +70,7 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
   const label = document.getElementById('cd-label');
   const name = document.getElementById('cd-name');
   const box = document.querySelector('.countdown');
+  if (!box || !events.length) return; // paginile fără calendar (vot.html)
   const nd = document.getElementById('cd-d'), nh = document.getElementById('cd-h'),
         nm = document.getElementById('cd-m'), ns = document.getElementById('cd-s');
   const pad = n => String(n).padStart(2, '0');

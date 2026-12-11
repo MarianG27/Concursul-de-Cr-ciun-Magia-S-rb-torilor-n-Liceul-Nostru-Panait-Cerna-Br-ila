@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#06351f">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Panou de administrare | Concursul de Crăciun</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="concurs.css">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body class="admin">
+  <ul class="lights" aria-hidden="true" style="position:fixed">
+    <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+  </ul>
+
+  <!-- ============ CONECTARE ============ -->
+  <div class="auth-wrap" id="login-view" hidden>
+    <form class="auth-card" id="login-form" autocomplete="on">
+      <div class="crest"><img src="logo-small.jpg" alt=""></div>
+      <h1>Panou de administrare</h1>
+      <p class="sub">Concursul de Crăciun · „Cea mai frumos ornată clasă”</p>
+      <label class="field"><span>Nume de utilizator</span>
+        <input class="input" id="lg-user" name="username" autocomplete="username" required autocapitalize="none" spellcheck="false"></label>
+      <label class="field"><span>Parolă</span>
+        <input class="input" id="lg-pass" name="password" type="password" autocomplete="current-password" required></label>
+      <button class="btn gold" type="submit" id="lg-submit">Conectare</button>
+      <div class="or">sau</div>
+      <button class="btn ghost" type="button" id="lg-google">Conectare cu Google</button>
+      <div class="auth-err" id="lg-err" role="alert"></div>
+      <p class="auth-foot">Accesul este permis doar conturilor autorizate de organizatori.</p>
+    </form>
+  </div>
+
+  <!-- ============ ACCES INTERZIS ============ -->
+  <div class="auth-wrap" id="denied-view" hidden>
+    <div class="auth-card">
+      <div class="crest"><img src="logo-small.jpg" alt=""></div>
+      <h1>Acces interzis</h1>
+      <p class="sub">Contul <b id="denied-email"></b> nu are drept de administrare. Încercarea a fost înregistrată.</p>
+      <button class="btn gold" type="button" id="denied-out">Deconectare</button>
+      <p class="auth-foot"><a href="index.html" style="color:var(--gold-hi)">← Înapoi la site</a></p>
+    </div>
+  </div>
+
+  <!-- ============ APLICAȚIA ============ -->
+  <div class="app" id="app" hidden>
+    <aside class="side">
+      <div class="brand"><img src="logo-small.jpg" alt=""><div><b>Concursul de Crăciun</b><small>Panou de administrare</small></div></div>
+      <nav class="nav" id="nav">
+        <button type="button" data-v="dash" class="on"><span class="ni">📊</span> Dashboard</button>
+        <button type="button" data-v="classes"><span class="ni">🖼️</span> Clase și fotografii</button>
+        <button type="button" data-v="votes"><span class="ni">🗳️</span> Voturi</button>
+        <button type="button" data-v="sec"><span class="ni">🛡️</span> Securitate <span class="count" id="sec-count" hidden></span></button>
+        <button type="button" data-v="settings"><span class="ni">⚙️</span> Setări</button>
+      </nav>
+      <div class="me"><b id="me-name"></b><span class="role" id="me-role"></span>
+        <button class="btn ghost" type="button" id="logout">Deconectare</button></div>
+    </aside>
+
+    <main class="content">
+      <div class="mobile-me"><span class="role" id="me-role-m"></span><span id="me-name-m"></span><button class="btn ghost" type="button" id="logout-m">Ieșire</button></div>
+      <div class="topbar">
+        <h1 id="view-title">Dashboard</h1>
+        <div class="links">
+          <span class="pill" id="status-pill"><span class="dot"></span><span id="status-text">…</span></span>
+          <a class="btn ghost" href="index.html" target="_blank" rel="noopener">Vezi site-ul ↗</a>
+          <a class="btn ghost" href="vot.html" target="_blank" rel="noopener">Pagina de vot ↗</a>
+        </div>
+      </div>
+      <div class="test-banner" id="test-banner" hidden>🧪 <span id="test-banner-text"></span>
+        <button class="btn ghost" type="button" data-go="settings" style="min-height:34px;padding:4px 12px;font-size:.8rem">Gestionează</button></div>
+
+      <!-- DASHBOARD -->
+      <section class="view" id="v-dash">
+        <div class="stats">
+          <div class="stat hl" data-ic="🗳️"><span>Total voturi valide</span><b id="s-total">–</b><small id="s-total-sub"></small></div>
+          <div class="stat" data-ic="🎄"><span>Clase participante</span><b id="s-classes">–</b><small id="s-photos"></small></div>
+          <div class="stat" data-ic="⏱️"><span>Starea votării</span><b id="s-status" style="font-size:1.45rem">–</b><small id="s-status-sub"></small></div>
+          <div class="stat" data-ic="🚫"><span>Voturi invalidate</span><b id="s-inv">–</b><small id="s-sec"></small></div>
+        </div>
+        <div class="grid2">
+          <div class="panel"><h2>Clasament în timp real <span class="live">Live</span></h2>
+            <ol class="rank" id="rank"></ol>
+            <p class="muted" style="margin:10px 0 0">Vizibil doar în panou. Se actualizează automat la fiecare 15 secunde.</p></div>
+          <div class="panel"><h2>Evoluția voturilor <span class="muted">pe ore</span></h2>
+            <div id="chart"></div>
+            <div class="legend"><span><i style="background:rgba(233,189,84,.7)"></i>Voturi pe oră</span><span><i style="background:#ff6b5e"></i>Total cumulat</span></div></div>
+        </div>
+      </section>
+
+      <!-- CLASE -->
+      <section class="view" id="v-classes" hidden>
+        <div class="panel" style="padding:14px 16px">
+          <p class="muted" style="margin:0">📌 Fotografiile noi (sau înlocuite) apar pe site doar după ce apeși <b style="color:var(--gold-hi)">Salvează și publică</b>. Recomandat: 5–7 fotografii pe clasă. Imaginile sunt micșorate automat ca site-ul să rămână rapid.</p>
+        </div>
+        <div class="cls-list" id="cls-list"></div>
+        <div class="panel" style="margin-top:18px"><h2>Adaugă o clasă</h2>
+          <form class="row" id="add-class"><input class="input" id="new-class" placeholder="ex: XII A" style="flex:1 1 180px;width:auto" required><button class="btn gold" type="submit">Adaugă</button></form></div>
+      </section>
+
+      <!-- VOTURI -->
+      <section class="view" id="v-votes" hidden>
+        <div class="panel">
+          <h2>Toate voturile <span class="muted" id="votes-count"></span></h2>
+          <div class="filters">
+            <input class="input" id="f-q" placeholder="Caută după email…">
+            <select id="f-class"><option value="">Toate clasele</option></select>
+            <select id="f-type"><option value="">Toate voturile</option><option value="real">Doar reale</option><option value="test">Doar fictive (test)</option><option value="inv">Doar invalidate</option></select>
+          </div>
+          <div class="table-wrap"><table class="t"><thead><tr><th>Data</th><th>Cont</th><th>Clasa</th><th>Rețea</th><th>Tip</th><th></th></tr></thead><tbody id="votes-body"></tbody></table></div>
+          <p class="muted" id="votes-note" style="margin:10px 0 0"></p>
+        </div>
+      </section>
+
+      <!-- SECURITATE -->
+      <section class="view" id="v-sec" hidden>
+        <div class="stats" id="sec-stats"></div>
+        <div class="panel"><h2>🔁 Încercări de vot repetat</h2><div id="sec-dup"></div></div>
+        <div class="panel"><h2>⚠️ Activitate suspectă</h2>
+          <h3>Mai multe conturi din aceeași rețea</h3>
+          <p class="muted" style="margin-top:0">Atenție: elevii conectați la Wi-Fi-ul liceului apar din aceeași rețea, deci asta nu înseamnă automat fraudă.</p>
+          <div id="sec-ips"></div>
+          <h3>Conturi Google create chiar înainte de vot (sub 15 minute)</h3><div id="sec-new"></div>
+          <h3>Valuri de voturi (15+ voturi pentru aceeași clasă în 10 minute)</h3><div id="sec-burst"></div>
+          <h3>Alte evenimente (limitare cereri, anti-robot, în afara perioadei, acces neautorizat)</h3><div id="sec-events"></div>
+        </div>
+        <div class="panel"><h2>📜 Jurnalul acțiunilor administrative</h2><div id="sec-log"></div></div>
+      </section>
+
+      <!-- SETĂRI -->
+      <section class="view" id="v-settings" hidden>
+        <div class="grid2">
+          <div>
+            <div class="panel"><h2>🗓️ Perioada de votare</h2>
+              <div class="period">
+                <label class="field"><span>Începe</span><input class="input" type="datetime-local" id="p-start"></label>
+                <label class="field"><span>Se încheie</span><input class="input" type="datetime-local" id="p-end"></label>
+              </div>
+              <button class="btn gold" type="button" id="p-save">Salvează perioada</button>
+              <p class="muted" style="margin:10px 0 0">Ora României. Votul se închide automat la final, verificat pe server.</p>
+            </div>
+            <div class="panel"><h2>🔓 Deschiderea și închiderea votării</h2>
+              <div class="seg" id="mode-seg">
+                <button type="button" data-m="auto">⏱ Automat (după perioadă)</button>
+                <button type="button" data-m="open">Deschisă acum</button>
+                <button type="button" data-m="closed">Închisă</button>
+              </div>
+              <p class="muted" style="margin:10px 0 0">„Automat” urmează perioada de mai sus. Celelalte opțiuni o suprascriu imediat.</p>
+            </div>
+            <div class="panel"><h2>📥 Export rezultate (Excel)</h2>
+              <div class="row"><button class="btn gold" type="button" id="exp-rank">Clasament (CSV)</button><button class="btn ghost" type="button" id="exp-votes">Toate voturile (CSV)</button></div>
+            </div>
+            <div class="panel"><h2>🧪 Versiunea de test</h2>
+              <p class="muted" style="margin-top:0">Generează voturi fictive ca să testați dashboard-ul, clasamentul, exportul și publicarea. Ștergeți-le înainte de votarea oficială.</p>
+              <div class="row"><input class="input" type="number" id="seed-n" value="150" min="1" max="2000" style="width:120px"><button class="btn gold" type="button" id="seed">Generează voturi fictive</button><button class="btn" type="button" id="clear-test">Șterge voturile fictive</button></div>
+            </div>
+          </div>
+          <div>
+            <div class="panel"><h2>✅ Validarea rezultatelor</h2>
+              <div class="state-box" id="val-box"></div>
+              <div class="row"><button class="btn gold" type="button" id="val-yes">Validează rezultatele</button><button class="btn ghost" type="button" id="val-no">Retrage validarea</button></div>
+              <p class="lock" id="val-lock"></p>
+            </div>
+            <div class="panel"><h2>🏆 Publicarea câștigătorului</h2>
+              <div class="state-box" id="pub-box"></div>
+              <label class="field"><span>Clasa câștigătoare</span><select id="pub-class"><option value="">Automat – cele mai multe voturi</option></select></label>
+              <div class="row"><button class="btn gold" type="button" id="pub-yes">🎉 Publică câștigătorul</button><button class="btn ghost" type="button" id="pub-no">Retrage publicarea</button></div>
+            </div>
+            <div class="panel"><h2>👥 Administratori</h2>
+              <ul class="admins-list" id="admins"></ul>
+              <form class="row" id="add-admin"><input class="input" id="adm-email" type="email" placeholder="adresa@gmail.com" style="flex:1 1 200px;width:auto" required>
+                <select id="adm-role" style="width:auto;flex:0 0 auto"><option value="admin">Admin</option><option value="profesor">Profesor</option></select>
+                <button class="btn gold" type="submit">Adaugă</button></form>
+              <p class="lock" id="adm-lock"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Dialog generic -->
+  <div class="modal dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-title">
+    <div class="modal-card">
+      <div class="m-icon" id="dlg-icon" aria-hidden="true">❓</div>
+      <h2 id="dlg-title"></h2>
+      <p id="dlg-text"></p>
+      <input class="input" id="dlg-input" hidden>
+      <div class="modal-actions">
+        <button class="btn ghost" type="button" id="dlg-no">Anulează</button>
+        <button class="btn gold" type="button" id="dlg-yes">Confirm</button>
+      </div>
+    </div>
+  </div>
+  <input type="file" id="file-in" accept="image/jpeg,image/png,image/webp" multiple hidden>
+  <input type="file" id="file-replace" accept="image/jpeg,image/png,image/webp" hidden>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="concurs.js"></script>
+  <script src="admin.js"></script>
+</body>
+</html>
