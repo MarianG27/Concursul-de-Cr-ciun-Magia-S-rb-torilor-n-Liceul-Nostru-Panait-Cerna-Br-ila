@@ -7,7 +7,7 @@
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const fmt = d => d ? new Date(d).toLocaleString('ro-RO', { day: '2-digit', month: '2-digit', hour: '2-digit', minute: '2-digit', second: '2-digit', timeZone: 'Europe/Bucharest' }) : '–';
   const num = n => Number(n || 0).toLocaleString('ro-RO');
-  const KIND = { duplicate: 'Vot repetat', rate_limit: 'Prea multe cereri', turnstile_fail: 'Anti-robot eșuat', outside_period: 'În afara perioadei', admin_unauthorized: 'Acces admin neautorizat' };
+  const KIND = { duplicate: 'Vot repetat', rate_limit: 'Prea multe cereri', turnstile_fail: 'Anti-robot eșuat', outside_period: 'În afara perioadei', admin_unauthorized: 'Acces admin neautorizat', code_fail: 'Cod de clasă greșit', code_taken: 'Cod de clasă deja folosit' };
 
   let me = null, dash = null, classes = [], photos = [], view = 'dash', refreshT = null, openEditor = null;
   const isProf = () => me && me.role === 'profesor';
@@ -76,7 +76,7 @@
     clearInterval(refreshT);
     loadDash().then(() => {
       if (v === 'dash') refreshT = setInterval(loadDash, 15000);
-      if (v === 'classes') renderClasses();
+      if (v === 'classes') { renderClasses(); loadCodes(); }
       if (v === 'votes') loadVotes();
       if (v === 'sec') loadSecurity();
       if (v === 'settings') renderSettings();
@@ -336,6 +336,37 @@
     $('#new-class').value = ''; classes.push(data); openEditor = data.id; renderClasses(); K.toast(`Clasa ${name} a fost adăugată.`);
   });
 
+  /* ---------- Codurile șefilor de clasă ---------- */
+  let codes = [];
+  async function loadCodes() {
+    try { codes = await rpc('admin_codes'); } catch (e) { return fail(e); }
+    $('#codes-body').innerHTML = codes.map(c => `<tr data-cid="${c.class_id}">
+      <td><b>${esc(c.name)}</b></td>
+      <td>${c.code ? `<code style="font-size:1rem;letter-spacing:.14em;color:var(--gold-hi)">${esc(c.code)}</code> <button class="btn ghost" type="button" data-copy="${esc(c.code)}" title="Copiază">📋</button>` : '<span class="muted">fără cod</span>'}</td>
+      <td>${c.claimed_email ? `${esc(c.claimed_email)}<div class="muted">${fmt(c.claimed_at)}</div>` : '<span class="tag none">Nefolosit</span>'}</td>
+      <td><div class="row" style="gap:6px;flex-wrap:nowrap">
+        <button class="btn ghost" type="button" data-newcode>${c.code ? 'Cod nou' : 'Generează cod'}</button>
+        ${c.claimed_email ? '<button class="btn ghost" type="button" data-unclaim>Eliberează contul</button>' : ''}</div></td></tr>`).join('');
+  }
+  $('#codes-body').addEventListener('click', async e => {
+    const tr = e.target.closest('tr'); if (!tr) return;
+    const c = codes.find(x => x.class_id === tr.dataset.cid);
+    if (e.target.dataset.copy) { try { await navigator.clipboard.writeText(e.target.dataset.copy); K.toast('Cod copiat.'); } catch (er) { K.toast(e.target.dataset.copy); } }
+    if (e.target.hasAttribute('data-newcode')) {
+      if (c.code && !await ask({ title: `Cod nou pentru ${c.name}?`, text: 'Codul vechi nu va mai funcționa, iar contul legat de el pierde accesul. Folosește asta dacă un cod a ajuns la cine nu trebuie.', icon: '🔑', ok: 'Generează' })) return;
+      try { await rpc('admin_new_code', { p_class: c.class_id }); await loadCodes(); K.toast('Cod nou generat.'); } catch (er) { fail(er); }
+    }
+    if (e.target.hasAttribute('data-unclaim')) {
+      if (!await ask({ title: 'Eliberezi contul?', text: `${c.claimed_email} pierde accesul la clasa ${c.name}. Același cod va putea fi folosit din nou, de alt cont.`, icon: '👤', ok: 'Eliberează' })) return;
+      try { await rpc('admin_reset_claim', { p_class: c.class_id }); await loadCodes(); K.toast('Contul a fost eliberat.'); } catch (er) { fail(er); }
+    }
+  });
+  $('#codes-copy').onclick = async () => {
+    const txt = codes.filter(c => c.code).map(c => `${c.name}: ${c.code}`).join('\n');
+    try { await navigator.clipboard.writeText(txt); K.toast('Toate codurile au fost copiate.'); } catch (e) { K.toast('Nu am putut copia automat.', true); }
+  };
+  $('#codes-csv').onclick = () => csv(`coduri-clase-${stamp()}.csv`, [['Clasa', 'Cod', 'Folosit de', 'Data'], ...codes.map(c => [c.name, c.code, c.claimed_email, c.claimed_at ? fmt(c.claimed_at) : ''])]);
+
   /* ---------- Voturi ---------- */
   let votes = [];
   async function loadVotes() {
@@ -383,7 +414,7 @@
       if (r.error) throw r.error; log = r.data;
     } catch (e) { return fail(e); }
     const c = s.counts || {};
-    $('#sec-stats').innerHTML = Object.entries(KIND).map(([k, l]) => `<div class="stat" data-ic="${{ duplicate: '🔁', rate_limit: '🚦', turnstile_fail: '🤖', outside_period: '⏰', admin_unauthorized: '🔒' }[k]}"><span>${l}</span><b>${num(c[k])}</b></div>`).join('');
+    $('#sec-stats').innerHTML = Object.entries(KIND).map(([k, l]) => `<div class="stat" data-ic="${{ duplicate: '🔁', rate_limit: '🚦', turnstile_fail: '🤖', outside_period: '⏰', admin_unauthorized: '🔒', code_fail: '🔑', code_taken: '🔐' }[k]}"><span>${l}</span><b>${num(c[k])}</b></div>`).join('');
     const dup = s.events.filter(e => e.kind === 'duplicate');
     $('#sec-dup').innerHTML = table(['Data', 'Cont', 'Votase deja', 'A încercat', 'Rețea'], dup.map(e => `<tr><td>${fmt(e.created_at)}</td><td>${esc(e.email)}</td><td>${esc(e.details.clasa_votata || '–')}</td><td>${esc(e.details.clasa_incercata || e.details.nota || '–')}</td><td><code>${esc((e.ip_hash || '').slice(0, 10))}</code></td></tr>`), 'Nicio încercare de vot repetat.');
     $('#sec-ips').innerHTML = table(['Rețea (anonimizată)', 'Conturi', 'Voturi', 'Clase votate', 'Interval'], s.shared_ips.map(r => `<tr><td><code>${esc(r.ip_hash.slice(0, 10))}</code></td><td><b>${r.users}</b></td><td>${r.votes}</td><td>${esc(r.clase.join(', '))}</td><td>${fmt(r.primul)} → ${fmt(r.ultimul)}</td></tr>`), 'Nicio rețea cu 3+ conturi.');

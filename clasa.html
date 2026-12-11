@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#06351f">
+  <meta name="robots" content="noindex">
+  <title>Pagina șefului de clasă | Concursul de Crăciun</title>
+  <link rel="icon" type="image/png" href="favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="concurs.css">
+  <link rel="stylesheet" href="admin.css">
+  <style>
+    .leader-wrap{position:relative;z-index:2;width:min(100% - 24px,960px);margin:0 auto;padding:60px 0 40px}
+    .leader-wrap .auth-card{margin:30px auto 0}
+    .code-input{
+      font-family:ui-monospace,'Cascadia Mono',Consolas,monospace;font-size:1.55rem;font-weight:800;letter-spacing:.32em;
+      text-align:center;text-transform:uppercase;padding:12px 6px 12px 14px;min-height:60px;color:var(--gold-hi)
+    }
+    .code-input::placeholder{color:rgba(255,226,154,.25);letter-spacing:.32em}
+    .code-count{font-size:.8rem;color:#bcd0bb;text-align:right;margin-top:-6px;margin-bottom:10px}
+    .code-count.full{color:#8ff5b4}
+    .lead-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px}
+    .lead-head h1{margin:0;font-family:var(--serif);font-size:clamp(1.7rem,6vw,2.4rem);color:var(--gold-hi);line-height:1.1}
+    .lead-head h1 small{display:block;font-family:var(--sans);font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+    .lead-who{display:flex;align-items:center;gap:10px;font-size:.88rem;color:#d6e2d3}
+    .lead-who .btn{min-height:36px;padding:4px 12px;font-size:.82rem}
+    .msg-count{font-size:.78rem;color:#bcd0bb;text-align:right}
+    .steps{margin:0 0 4px;padding-left:20px;color:#e6ecdf;font-size:.92rem}
+    .steps li{margin:3px 0}
+  </style>
+</head>
+<body class="admin">
+  <ul class="lights" aria-hidden="true" style="position:fixed">
+    <li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li><li></li>
+  </ul>
+
+  <div class="leader-wrap">
+    <!-- 1. Conectare cu Google -->
+    <div id="v-login" hidden>
+      <div class="auth-card">
+        <div class="crest"><img src="logo-small.jpg" alt=""></div>
+        <h1>Pagina șefului de clasă</h1>
+        <p class="sub">Încarcă fotografiile clasei tale și mesajul pentru votul de popularitate.</p>
+        <ol class="steps" style="text-align:left">
+          <li>Te conectezi cu contul tău Google.</li>
+          <li>Introduci codul de 10 caractere primit de la organizatori.</li>
+          <li>Adaugi pozele și mesajul, apoi apeși „Salvează și publică”.</li>
+        </ol>
+        <button class="btn gold" type="button" id="btn-google" style="margin-top:14px">Conectare cu Google</button>
+        <div class="auth-err" id="login-err" role="alert"></div>
+        <p class="auth-foot"><a href="index.html" style="color:var(--gold-hi)">← Înapoi la site</a></p>
+      </div>
+    </div>
+
+    <!-- 2. Introducerea codului -->
+    <div id="v-code" hidden>
+      <form class="auth-card" id="code-form" autocomplete="off">
+        <div class="crest"><img src="logo-small.jpg" alt=""></div>
+        <h1>Codul clasei</h1>
+        <p class="sub">Conectat ca <b id="code-email"></b>. Introdu codul de 10 caractere primit de la organizatori.</p>
+        <label class="field"><span>Cod de acces</span>
+          <input class="input code-input" id="code" name="code" maxlength="10" required
+                 autocapitalize="characters" autocorrect="off" autocomplete="off" spellcheck="false"
+                 inputmode="text" enterkeyhint="go" pattern="[A-Z0-9]{10}" placeholder="••••••••••" aria-describedby="code-count"></label>
+        <div class="code-count" id="code-count">0 / 10</div>
+        <button class="btn gold" type="submit" id="code-ok" disabled>Deschide clasa</button>
+        <div class="auth-err" id="code-err" role="alert"></div>
+        <p class="auth-foot">Codul se leagă de contul tău Google: după prima folosire, nu mai poate fi folosit de alt cont.
+          <br><button class="btn ghost" type="button" id="out-1" style="width:auto;min-height:34px;margin-top:10px;font-size:.8rem">Schimbă contul</button></p>
+      </form>
+    </div>
+
+    <!-- 3. Editorul clasei -->
+    <div id="v-edit" hidden>
+      <div class="lead-head">
+        <h1><small>Pagina șefului de clasă</small>Clasa <span id="cls-name"></span></h1>
+        <div class="lead-who"><span id="lead-email"></span><button class="btn ghost" type="button" id="out-2">Deconectare</button></div>
+      </div>
+      <div class="state-box" id="lock-box" hidden></div>
+      <div class="panel" style="padding:14px 16px">
+        <p class="muted" style="margin:0">📌 Pozele noi apar în pagina de vot doar după ce apeși <b style="color:var(--gold-hi)">Salvează și publică</b>. Recomandat: 5–7 fotografii. Imaginile sunt micșorate automat.
+          <a href="vot.html" target="_blank" rel="noopener" style="color:var(--gold-hi)">Vezi pagina de vot ↗</a></p>
+      </div>
+      <div class="panel">
+        <h2>💬 Mesajul clasei</h2>
+        <textarea id="msg" maxlength="400" placeholder="ex: Clasa noastră s-a transformat în atelierul lui Moș Crăciun! Votați-ne! 🎄"></textarea>
+        <div class="msg-count" id="msg-count">0 / 400</div>
+      </div>
+      <div class="panel">
+        <div class="row" style="justify-content:space-between"><h2 style="margin:0">📷 Fotografiile clasei</h2><span class="counter-hint" id="ph-hint"></span></div>
+        <div class="photos" id="photos"></div>
+        <div class="progress" id="progress" hidden><i></i></div>
+        <div class="ed-actions">
+          <button class="btn gold" type="button" id="publish">💾 Salvează și publică</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Dialog -->
+  <div class="modal dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dlg-title">
+    <div class="modal-card">
+      <div class="m-icon" id="dlg-icon" aria-hidden="true">❓</div>
+      <h2 id="dlg-title"></h2>
+      <p id="dlg-text"></p>
+      <div class="modal-actions">
+        <button class="btn ghost" type="button" id="dlg-no">Anulează</button>
+        <button class="btn gold" type="button" id="dlg-yes">Confirm</button>
+      </div>
+    </div>
+  </div>
+  <input type="file" id="file-in" accept="image/jpeg,image/png,image/webp" multiple hidden>
+  <input type="file" id="file-replace" accept="image/jpeg,image/png,image/webp" hidden>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="config.js"></script>
+  <script src="concurs.js"></script>
+  <script src="clasa.js"></script>
+</body>
+</html>

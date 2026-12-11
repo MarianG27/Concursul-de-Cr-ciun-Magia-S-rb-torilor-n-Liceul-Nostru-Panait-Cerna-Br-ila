@@ -99,6 +99,12 @@
         <div class="panel" style="padding:14px 16px">
           <p class="muted" style="margin:0">📌 Fotografiile noi (sau înlocuite) apar pe site doar după ce apeși <b style="color:var(--gold-hi)">Salvează și publică</b>. Recomandat: 5–7 fotografii pe clasă. Imaginile sunt micșorate automat ca site-ul să rămână rapid.</p>
         </div>
+        <div class="panel">
+          <h2>🔑 Codurile șefilor de clasă</h2>
+          <p class="muted" style="margin-top:0">Fiecare șef de clasă intră pe <a href="clasa.html" target="_blank" rel="noopener" style="color:var(--gold-hi)">pagina șefului de clasă ↗</a>, se conectează cu Google și introduce codul. La prima folosire, codul se leagă de contul lui: poate încărca poze și mesajul doar pentru clasa lui, până la închiderea votării.</p>
+          <div class="table-wrap"><table class="t"><thead><tr><th>Clasa</th><th>Cod</th><th>Folosit de</th><th></th></tr></thead><tbody id="codes-body"></tbody></table></div>
+          <div class="row" style="margin-top:12px"><button class="btn gold" type="button" id="codes-copy">📋 Copiază toate codurile</button><button class="btn ghost" type="button" id="codes-csv">Export coduri (CSV)</button></div>
+        </div>
         <div class="cls-list" id="cls-list"></div>
         <div class="panel" style="margin-top:18px"><h2>Adaugă o clasă</h2>
           <form class="row" id="add-class"><input class="input" id="new-class" placeholder="ex: XII A" style="flex:1 1 180px;width:auto" required><button class="btn gold" type="submit">Adaugă</button></form></div>
