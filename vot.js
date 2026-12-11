@@ -76,12 +76,8 @@
   /* ---------- Carduri ---------- */
   function renderGrid() {
     grid.innerHTML = '';
-    classes.forEach((c, i) => {
-      const card = document.createElement('article');
-      card.className = 'class-card reveal'; card.dataset.id = c.id;
-      card.innerHTML = `<div class="class-head"><h2 class="class-name"><small>Clasa</small>${esc(c.name)}</h2><span class="class-tag" aria-hidden="true">${['🎄', '⭐', '🎁', '❄️', '🔔'][i % 5]}</span></div>
-        ${c.description ? `<p class="class-desc">${esc(c.description)}</p>` : ''}`;
-      card.appendChild(K.buildGallery(c.photos, 'Clasa ' + c.name));
+    classes.forEach(c => {
+      const card = K.buildClassCard(c); card.classList.add('reveal');
       const foot = document.createElement('div'); foot.className = 'class-foot';
       foot.innerHTML = `<span class="hint">${c.photos.length ? c.photos.length + ' fotografii' : ''}</span><button class="btn gold vote-btn" type="button">Votează această clasă</button>`;
       card.appendChild(foot);

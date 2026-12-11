@@ -37,7 +37,7 @@
   /* ---------- Clase + fotografii ---------- */
   async function getClasses() {
     const [{ data: classes, error: e1 }, { data: photos, error: e2 }] = await Promise.all([
-      sb.from('classes').select('id,name,description,sort').eq('active', true).order('sort'),
+      sb.from('classes').select('id,name,description,sort,theme,emoji,pattern').eq('active', true).order('sort'),
       sb.from('photos').select('id,class_id,url,caption,position').eq('published', true).order('position')
     ]);
     if (e1 || e2) throw (e1 || e2);
@@ -92,6 +92,22 @@
     if (photos.length < 2) { prev.hidden = next.hidden = true; $('.dots', g).hidden = true; }
     sync();
     return g;
+  }
+
+
+  /* ---------- Caseta unei clase (aceeași în pagina de vot și în previzualizare) ---------- */
+  const THEMES = { verde: 'Verde brad', rosu: 'Roșu Crăciun', auriu: 'Auriu', albastru: 'Albastru iarnă', mov: 'Mov regal', zapada: 'Alb zăpadă', noapte: 'Noapte înstelată', roz: 'Roz bomboană' };
+  const PATTERNS = { nimic: 'Simplu', fulgi: 'Fulgi de nea', stelute: 'Steluțe', dungi: 'Dungi de acadea' };
+  const EMOJIS = ['🎄', '⭐', '🎁', '❄️', '🔔', '🎅', '🦌', '☃️', '🕯️', '🍪', '🧦', '🌟', '🎀', '🛷', '🍭', '🤶', '🎶', '✨'];
+  function buildClassCard(c) {
+    const card = document.createElement('article');
+    card.className = 'class-card'; card.dataset.id = c.id || '';
+    card.dataset.theme = THEMES[c.theme] ? c.theme : 'verde';
+    card.dataset.pattern = PATTERNS[c.pattern] ? c.pattern : 'nimic';
+    card.innerHTML = `<div class="class-head"><h2 class="class-name"><small>Clasa</small>${esc(c.name)}</h2><span class="class-tag" aria-hidden="true">${esc(c.emoji || '🎄')}</span></div>
+      ${c.description ? `<p class="class-desc">${esc(c.description)}</p>` : ''}`;
+    card.appendChild(buildGallery(c.photos || [], 'Clasa ' + c.name));
+    return card;
   }
 
   /* ---------- Ecran complet ---------- */
@@ -206,5 +222,5 @@
     return true;
   }
 
-  window.Concurs = { sb, $, esc, pad, getState, statusAt, serverNow, splitTime, fmtDate, getClasses, buildGallery, lightbox, toast, confetti, renderWinner };
+  window.Concurs = { THEMES, PATTERNS, EMOJIS, buildClassCard, sb, $, esc, pad, getState, statusAt, serverNow, splitTime, fmtDate, getClasses, buildGallery, lightbox, toast, confetti, renderWinner };
 })();

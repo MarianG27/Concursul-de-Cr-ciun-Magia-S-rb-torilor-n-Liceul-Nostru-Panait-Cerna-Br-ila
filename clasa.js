@@ -5,6 +5,8 @@
   const { sb, $, esc } = K;
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
   let session = null, st = null, photos = [], booting = false;
+  const look = { theme: 'verde', emoji: '🎄', pattern: 'nimic' };
+  const SW = { verde: 'linear-gradient(135deg,#1d8a4e,#06351f)', rosu: 'linear-gradient(135deg,#d93a32,#5c0b0e)', auriu: 'linear-gradient(135deg,#ffe8a6,#c38d2c)', albastru: 'linear-gradient(135deg,#3f8ad6,#0b2a4f)', mov: 'linear-gradient(135deg,#9b5ad6,#2e0f4f)', zapada: 'linear-gradient(135deg,#ffffff,#c9d8e3)', noapte: 'linear-gradient(135deg,#2a4170,#050b18)', roz: 'linear-gradient(135deg,#ff9cc0,#9c1f55)' };
 
   const show = id => ['v-login', 'v-code', 'v-edit'].forEach(v => $('#' + v).hidden = v !== id);
   const fail = (e, pre = '') => { console.error(e); K.toast(pre + ((e && e.message) || 'Eroare necunoscută'), true); };
@@ -58,7 +60,7 @@
     const btn = $('#code-ok'); btn.disabled = true; btn.textContent = 'Se verifică…';
     const { data, error } = await sb.rpc('leader_claim', { p_code: code.value });
     btn.textContent = 'Deschide clasa'; btn.disabled = code.value.length !== 10;
-    if (error) return fail(error);
+    if (error) { if (error.code === '42501') { $('#code-err').textContent = 'Sesiunea a expirat. Conectează-te din nou cu Google.'; return; } return fail(error); }
     if (!data.ok) { $('#code-err').textContent = data.message; return; }
     K.toast('✓ Cod corect! Bine ai venit.');
     boot();
@@ -69,6 +71,8 @@
     $('#cls-name').textContent = st.name;
     $('#lead-email').textContent = session.user.email;
     $('#msg').value = st.description || ''; countMsg();
+    Object.assign(look, { theme: st.theme || 'verde', emoji: st.emoji || '🎄', pattern: st.pattern || 'nimic' });
+    buildOptions(); setDirty(false);
     const lock = $('#lock-box');
     lock.hidden = st.can_edit;
     lock.innerHTML = '🔒 <b>Votarea s-a încheiat.</b> Galeria și mesajul nu mai pot fi modificate.';
@@ -78,7 +82,33 @@
     photos = data; render(); show('v-edit');
   }
   const countMsg = () => { $('#msg-count').textContent = `${$('#msg').value.length} / 400`; };
-  $('#msg').addEventListener('input', countMsg);
+  $('#msg').addEventListener('input', () => { countMsg(); setDirty(true); preview(); });
+  const setDirty = v => { $('#dirty').hidden = !v; };
+
+  /* ---------- Personalizare: culoare, emoji, decor ---------- */
+  function buildOptions() {
+    const dis = st.can_edit ? '' : 'disabled';
+    $('#swatches').innerHTML = Object.entries(K.THEMES).map(([k, l]) => `<button type="button" class="swatch" data-theme="${k}" aria-pressed="${look.theme === k}" ${dis}><i style="background:${SW[k]}"></i>${l}</button>`).join('');
+    $('#emojis').innerHTML = K.EMOJIS.map(e => `<button type="button" class="emo" data-emoji="${e}" aria-pressed="${look.emoji === e}" aria-label="Emoji ${e}" ${dis}>${e}</button>`).join('');
+    $('#patterns').innerHTML = Object.entries(K.PATTERNS).map(([k, l]) => `<button type="button" class="pat" data-pattern="${k}" aria-pressed="${look.pattern === k}" ${dis}>${l}</button>`).join('');
+  }
+  ['#swatches', '#emojis', '#patterns'].forEach(sel => $(sel).addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || b.disabled) return;
+    if (b.dataset.theme) look.theme = b.dataset.theme;
+    if (b.dataset.emoji) look.emoji = b.dataset.emoji;
+    if (b.dataset.pattern) look.pattern = b.dataset.pattern;
+    $$('button', $(sel)).forEach(x => x.setAttribute('aria-pressed', x === b));
+    setDirty(true); preview();
+  }));
+
+  /* ---------- Previzualizare live (aceeași casetă ca în pagina de vot) ---------- */
+  function preview() {
+    const card = K.buildClassCard({ name: st.name, description: $('#msg').value.trim(), theme: look.theme, emoji: look.emoji, pattern: look.pattern, photos });
+    const foot = document.createElement('div'); foot.className = 'class-foot';
+    foot.innerHTML = `<span class="hint">${photos.length ? photos.length + ' fotografii' : ''}</span><button class="btn gold vote-btn" type="button" tabindex="-1" aria-disabled="true">Votează această clasă</button>`;
+    card.appendChild(foot);
+    $('#preview').replaceChildren(card);
+  }
 
   function render() {
     const n = photos.length, edit = st.can_edit;
@@ -102,6 +132,7 @@
       ['dragleave', 'drop'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.remove('over'); }));
       drop.addEventListener('drop', e => upload([...e.dataTransfer.files]));
     }
+    preview();
   }
 
   let replaceTarget = null;
@@ -118,7 +149,7 @@
     if (e.target.dataset.act !== 'cap') return;
     const pid = e.target.closest('.ph').dataset.pid, v = e.target.value.trim();
     const { error } = await sb.from('photos').update({ caption: v }).eq('id', pid);
-    if (error) fail(error); else { photos.find(p => p.id === pid).caption = v; K.toast('Descriere salvată.'); }
+    if (error) fail(error); else { photos.find(p => p.id === pid).caption = v; preview(); K.toast('Descriere salvată.'); }
   });
   $('#file-in').onchange = e => { const f = [...e.target.files]; e.target.value = ''; if (f.length) upload(f); };
   $('#file-replace').onchange = e => { const f = e.target.files[0]; e.target.value = ''; if (f && replaceTarget) replacePhoto(replaceTarget, f); };
@@ -156,6 +187,7 @@
       done++; $('i', bar).style.width = (done / files.length * 100) + '%';
     }
     setTimeout(() => { bar.hidden = true; }, 800);
+    if (ok) setDirty(true);
     if (ok) K.toast(`${ok} ${ok === 1 ? 'fotografie încărcată' : 'fotografii încărcate'}. Apasă „Salvează și publică”.`);
     render();
   }
@@ -166,7 +198,7 @@
       const { error } = await sb.from('photos').update({ storage_path: path, url, published: false }).eq('id', pid);
       if (error) throw error;
       await sb.storage.from(C.BUCKET).remove([p.storage_path]);
-      Object.assign(p, { storage_path: path, url, published: false });
+      Object.assign(p, { storage_path: path, url, published: false }); setDirty(true);
       K.toast('Fotografie înlocuită. Apasă „Salvează și publică”.');
     } catch (e) { fail(e); }
     render();
@@ -193,9 +225,9 @@
     if (!photos.length && !await ask('Publici fără poze?', 'Nu ai încărcat nicio fotografie. Se salvează doar mesajul.', '📷', 'Salvează')) return;
     const btn = $('#publish'); btn.disabled = true; btn.textContent = 'Se publică…';
     try {
-      const { data, error } = await sb.rpc('leader_save', { p_message: $('#msg').value, p_publish: true });
+      const { data, error } = await sb.rpc('leader_save', { p_message: $('#msg').value, p_publish: true, p_theme: look.theme, p_emoji: look.emoji, p_pattern: look.pattern });
       if (error) throw error;
-      photos.forEach(p => p.published = true); render();
+      photos.forEach(p => p.published = true); render(); setDirty(false);
       K.toast(`✓ Publicat! ${data} ${data === 1 ? 'fotografie apare' : 'fotografii apar'} în pagina de vot.`);
       K.confetti(1800);
     } catch (e) { fail(e); }

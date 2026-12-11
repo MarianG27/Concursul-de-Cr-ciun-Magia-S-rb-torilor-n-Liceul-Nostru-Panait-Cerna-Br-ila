@@ -276,3 +276,22 @@
   .class-grid{grid-template-columns:repeat(3,1fr)}
 }
 @media (prefers-reduced-motion:reduce){.slides{scroll-behavior:auto}}
+
+/* ---------- Casete personalizate de șefii de clasă ---------- */
+.class-card{background:var(--card-bg,linear-gradient(135deg,rgba(12,75,47,.92),rgba(4,44,29,.95)));border-color:var(--card-border,#c99d4e)}
+.class-card .class-name{color:var(--card-name,var(--gold-hi))}
+.class-card .class-name small{color:var(--card-sub,var(--gold))}
+.class-card .class-desc,.class-card .class-foot .hint{color:var(--card-text,#e6ecdf)}
+.class-card[data-theme="rosu"]{--card-bg:linear-gradient(135deg,#b3231d,#5c0b0e);--card-border:var(--gold)}
+.class-card[data-theme="auriu"]{--card-bg:linear-gradient(135deg,#f7dc8f,#c38d2c);--card-border:#fff1c2;--card-name:#3a2207;--card-sub:#7a4f12;--card-text:#3a2a10}
+.class-card[data-theme="albastru"]{--card-bg:linear-gradient(135deg,#2a6db3,#0b2a4f);--card-border:#bfe6ff;--card-name:#e6f5ff;--card-sub:#9fd3ff}
+.class-card[data-theme="mov"]{--card-bg:linear-gradient(135deg,#7a3db3,#2e0f4f);--card-border:#e3c6ff;--card-name:#fbefff;--card-sub:#d6b3ff}
+.class-card[data-theme="zapada"]{--card-bg:linear-gradient(135deg,#ffffff,#d6e4ee);--card-border:#ffffff;--card-name:#0a4a2b;--card-sub:#2f7a55;--card-text:#1d3328}
+.class-card[data-theme="noapte"]{--card-bg:radial-gradient(circle at 80% 10%,rgba(255,226,154,.18),transparent 40%),linear-gradient(135deg,#17284a,#050b18);--card-border:var(--gold)}
+.class-card[data-theme="roz"]{--card-bg:linear-gradient(135deg,#f27aa6,#9c1f55);--card-border:#ffe0ec;--card-name:#fff4f8;--card-sub:#ffd3e3}
+.class-card[data-theme="auriu"] .class-foot .btn.gold,.class-card[data-theme="zapada"] .class-foot .btn.gold{background:linear-gradient(var(--red-1),var(--red-2));color:#fff5dc;border-color:var(--gold);box-shadow:0 4px 0 #560a0c}
+.class-card .class-head{position:relative}
+.class-card[data-pattern="fulgi"] .class-head,.class-card[data-pattern="fulgi"] .class-foot{background-image:radial-gradient(rgba(255,255,255,.45) 1.4px,transparent 2px),radial-gradient(rgba(255,255,255,.25) 1px,transparent 1.5px);background-size:22px 22px,14px 14px;background-position:0 0,7px 9px}
+.class-card[data-pattern="stelute"] .class-head,.class-card[data-pattern="stelute"] .class-foot{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M10 4l1.5 4.5L16 10l-4.5 1.5L10 16l-1.5-4.5L4 10l4.5-1.5z' fill='%23ffe29a' fill-opacity='.55'/%3E%3Cpath d='M30 24l1 3 3 1-3 1-1 3-1-3-3-1 3-1z' fill='%23ffffff' fill-opacity='.5'/%3E%3C/svg%3E");background-size:40px 40px}
+.class-card[data-pattern="dungi"] .class-head,.class-card[data-pattern="dungi"] .class-foot{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.16) 0 10px,transparent 10px 20px,rgba(207,47,39,.14) 20px 30px,transparent 30px 40px)}
+.class-card[data-theme="zapada"][data-pattern="fulgi"] .class-head,.class-card[data-theme="zapada"][data-pattern="fulgi"] .class-foot,.class-card[data-theme="auriu"][data-pattern="fulgi"] .class-head,.class-card[data-theme="auriu"][data-pattern="fulgi"] .class-foot{background-image:radial-gradient(rgba(10,74,43,.25) 1.4px,transparent 2px);background-size:20px 20px}
