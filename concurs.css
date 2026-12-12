@@ -303,3 +303,24 @@
 .tree-row:last-of-type .ball{width:var(--ball-last);height:var(--ball-last);font-size:calc(var(--ball-last) * .27)}
 @media (max-width:420px){.xtree{--ball-last:52px}.tree-row:last-of-type{gap:4px}.xtree-body:before,.xtree-body:after{inset:0 -4%}}
 @media (max-width:340px){.xtree{--ball-last:47px}}
+
+/* ---------- Bradul nou: etaje ondulate, zăpadă, ghirlande, stea ---------- */
+.xtree{padding-top:46px}
+.xtree-body:before,.xtree-body:after{content:none}
+.xtree-body{padding:24px 0 22px}
+.xtree-svg{position:absolute;z-index:0;top:0;bottom:0;left:-13%;width:126%;height:100%;overflow:visible;filter:drop-shadow(0 14px 18px rgba(0,0,0,.45))}
+.xt-shadow{fill:rgba(0,28,14,.55)}
+.xt-snow{fill:none;stroke:#f4fbff;stroke-width:5;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke;opacity:.92}
+.xt-gar{fill:none;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.xt-gar.gold{stroke:#ffd86b;stroke-width:5;stroke-dasharray:0 10;filter:drop-shadow(0 0 3px rgba(255,216,107,.8))}
+.xt-gar.red{stroke:#e2463c;stroke-width:3.5;stroke-dasharray:6 4;opacity:.95}
+.xtree-lights{position:absolute;inset:0;z-index:1;pointer-events:none}
+.xtree-lights .tw{width:8px;height:8px;margin:-4px 0 0 -4px}
+.xtree-star{top:-6px;width:78px;height:78px;font-size:0;text-shadow:none;filter:drop-shadow(0 0 10px rgba(255,226,154,.9)) drop-shadow(0 0 24px rgba(233,189,84,.6))}
+.xtree-star svg{width:100%;height:100%;overflow:visible}
+.xtree-star .rays{fill:#fff3c4;opacity:.75;transform-origin:50px 50px;animation:rays 9s linear infinite}
+@keyframes rays{to{transform:rotate(360deg)}}
+@keyframes starglow{0%,100%{transform:translateX(-50%) scale(1)}50%{transform:translateX(-50%) scale(1.1)}}
+.xtree-base{display:block;width:min(100%,330px);height:auto;margin:-6px auto 0;position:relative;z-index:1;filter:drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+.bauble .ball{box-shadow:inset -6px -8px 14px rgba(0,0,0,.35),inset 4px 4px 10px rgba(255,255,255,.18),0 8px 16px rgba(0,0,0,.5)}
+@media (max-width:420px){.xtree-svg{left:-5%;width:110%}.xtree-star{width:64px;height:64px}}
