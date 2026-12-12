@@ -295,3 +295,11 @@
 .class-card[data-pattern="stelute"] .class-head,.class-card[data-pattern="stelute"] .class-foot{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Cpath d='M10 4l1.5 4.5L16 10l-4.5 1.5L10 16l-1.5-4.5L4 10l4.5-1.5z' fill='%23ffe29a' fill-opacity='.55'/%3E%3Cpath d='M30 24l1 3 3 1-3 1-1 3-1-3-3-1 3-1z' fill='%23ffffff' fill-opacity='.5'/%3E%3C/svg%3E");background-size:40px 40px}
 .class-card[data-pattern="dungi"] .class-head,.class-card[data-pattern="dungi"] .class-foot{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.16) 0 10px,transparent 10px 20px,rgba(207,47,39,.14) 20px 30px,transparent 30px 40px)}
 .class-card[data-theme="zapada"][data-pattern="fulgi"] .class-head,.class-card[data-theme="zapada"][data-pattern="fulgi"] .class-foot,.class-card[data-theme="auriu"][data-pattern="fulgi"] .class-head,.class-card[data-theme="auriu"][data-pattern="fulgi"] .class-foot{background-image:radial-gradient(rgba(10,74,43,.25) 1.4px,transparent 2px);background-size:20px 20px}
+
+/* Bradul cu 11 clase: ultimul rând are 5 globuri, puțin mai mici, iar bradul e mai lat */
+.xtree{--ball-last:64px}
+.xtree-body:before,.xtree-body:after{inset:0 -13%}
+.tree-row:last-of-type{gap:7px}
+.tree-row:last-of-type .ball{width:var(--ball-last);height:var(--ball-last);font-size:calc(var(--ball-last) * .27)}
+@media (max-width:420px){.xtree{--ball-last:52px}.tree-row:last-of-type{gap:4px}.xtree-body:before,.xtree-body:after{inset:0 -4%}}
+@media (max-width:340px){.xtree{--ball-last:47px}}
