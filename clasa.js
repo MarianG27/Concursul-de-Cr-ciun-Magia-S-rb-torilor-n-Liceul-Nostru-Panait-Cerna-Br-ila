@@ -116,7 +116,7 @@
     h.className = 'counter-hint ' + (n >= 5 && n <= 7 ? 'ok' : 'warn');
     h.textContent = n >= 5 && n <= 7 ? `✓ ${n} fotografii — perfect` : n < 5 ? `${n} din 5–7 fotografii recomandate` : `${n} fotografii (recomandat 5–7)`;
     $('#photos').innerHTML = photos.map((p, i) => `<div class="ph" data-pid="${p.id}">
-        <img src="${esc(p.url)}" alt="Fotografia ${i + 1}" loading="lazy" data-act="zoom" data-i="${i}">
+        ${K.editorThumb(p, i)}
         <span class="num">${i + 1}</span>${p.published ? '<span class="tag pub">Pe site</span>' : '<span class="tag draft">Ciornă</span>'}
         <input class="input cap" data-act="cap" value="${esc(p.caption)}" placeholder="Descriere (opțional)" maxlength="140" ${edit ? '' : 'disabled'}>
         ${edit ? `<div class="tools">
@@ -125,7 +125,7 @@
           <button type="button" data-act="replace" title="Înlocuiește">🔄</button>
           <button type="button" class="del" data-act="del" title="Șterge">🗑</button></div>` : ''}
       </div>`).join('') +
-      (edit ? '<label class="drop" data-act="drop"><b>📷</b><span><b style="font-size:1rem">Adaugă fotografii</b></span><small>Apasă sau trage imaginile aici (JPG, PNG, WEBP)</small></label>' : '');
+      (edit ? '<label class="drop" data-act="drop"><b>📷</b><span><b style="font-size:1rem">Adaugă poze sau clipuri</b></span><small>Apasă sau trage fișierele aici · clipurile rulează fără sunet (max. 2 clipuri, 60 s, 40 MB)</small></label>' : '');
     const drop = $('.drop');
     if (drop) {
       ['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));
@@ -165,22 +165,22 @@
     return await new Promise(ok => cv.toBlob(ok, 'image/jpeg', .85));
   }
   async function putFile(file) {
-    const blob = await shrink(file);
-    const path = `${st.class_id}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.jpg`;
-    const { error } = await sb.storage.from(C.BUCKET).upload(path, blob, { contentType: 'image/jpeg', cacheControl: '31536000' });
+    const { blob, contentType, ext, kind } = await K.prepareUpload(file);
+    const path = `${st.class_id}/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+    const { error } = await sb.storage.from(C.BUCKET).upload(path, blob, { contentType, cacheControl: '31536000' });
     if (error) throw error;
-    return { path, url: sb.storage.from(C.BUCKET).getPublicUrl(path).data.publicUrl };
+    return { path, kind, url: sb.storage.from(C.BUCKET).getPublicUrl(path).data.publicUrl };
   }
   async function upload(files) {
-    files = files.filter(f => f.type.startsWith('image/'));
+    files = files.filter(K.isMedia);
     if (!files.length) return;
     if (photos.length + files.length > 12) return K.toast('Poți avea cel mult 12 fotografii.', true);
     const bar = $('#progress'); bar.hidden = false; $('i', bar).style.width = '0';
     let done = 0, ok = 0, pos = Math.max(-1, ...photos.map(p => p.position)) + 1;
     for (const f of files) {
       try {
-        const { path, url } = await putFile(f);
-        const { data, error } = await sb.from('photos').insert({ class_id: st.class_id, storage_path: path, url, position: pos++, published: false }).select().single();
+        const { path, url, kind } = await putFile(f);
+        const { data, error } = await sb.from('photos').insert({ class_id: st.class_id, storage_path: path, url, kind, position: pos++, published: false }).select().single();
         if (error) throw error;
         photos.push(data); ok++;
       } catch (e) { fail(e, 'Încărcare eșuată: '); }
@@ -194,11 +194,11 @@
   async function replacePhoto(pid, file) {
     const p = photos.find(x => x.id === pid), el = $(`.ph[data-pid="${pid}"]`); if (el) el.classList.add('busy');
     try {
-      const { path, url } = await putFile(file);
-      const { error } = await sb.from('photos').update({ storage_path: path, url, published: false }).eq('id', pid);
+      const { path, url, kind } = await putFile(file);
+      const { error } = await sb.from('photos').update({ storage_path: path, url, kind, published: false }).eq('id', pid);
       if (error) throw error;
       await sb.storage.from(C.BUCKET).remove([p.storage_path]);
-      Object.assign(p, { storage_path: path, url, published: false }); setDirty(true);
+      Object.assign(p, { storage_path: path, url, kind, published: false }); setDirty(true);
       K.toast('Fotografie înlocuită. Apasă „Salvează și publică”.');
     } catch (e) { fail(e); }
     render();

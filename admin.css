@@ -212,3 +212,4 @@ table.t{width:100%;border-collapse:collapse;font-size:.86rem}
 }
 .mobile-me{display:none;align-items:center;gap:8px;margin-bottom:12px;font-size:.85rem}
 .mobile-me .btn{min-height:34px;padding:4px 12px;font-size:.8rem;margin-left:auto}
+.ph video{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;cursor:zoom-in;background:#000}
