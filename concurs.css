@@ -337,3 +337,13 @@
 .lb-stage video{max-width:100%;max-height:100%;border-radius:8px;box-shadow:0 10px 40px rgba(0,0,0,.6);background:#000}
 .lb-thumbs video{width:100%;height:100%;object-fit:cover;pointer-events:none}
 .winner .w-photos .w-media{width:100%;height:100%;object-fit:cover;transition:transform .4s}
+
+/* ---------- Clasa retrasă: glob gri, jos sub brad ---------- */
+.fallen{display:flex;align-items:center;justify-content:center;gap:12px;margin:10px auto 0;padding:8px 16px 8px 10px;width:max-content;max-width:100%;border-radius:99px;background:rgba(0,0,0,.22);border:1px dashed rgba(200,206,212,.45)}
+.fallen .bauble{animation:none;transform:rotate(-14deg)}
+.fallen .bauble:before{display:none}
+.fallen .bauble .ball{--ball:46px;width:46px;height:46px;font-size:.8rem}
+.b-grey .cap{background:linear-gradient(90deg,#6d757d,#c9ced3,#6d757d)}
+.b-grey .ball{--c1:#d3d8dd;--c2:#5d6670;color:#f4f6f8;border-color:rgba(220,225,230,.55);text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.fallen-text{font-size:.88rem;color:#cfd6dc}
+.fallen-text b{color:#eef1f4}

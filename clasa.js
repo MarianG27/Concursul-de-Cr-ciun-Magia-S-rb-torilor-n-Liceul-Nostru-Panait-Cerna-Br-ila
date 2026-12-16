@@ -125,7 +125,7 @@
           <button type="button" data-act="replace" title="Înlocuiește">🔄</button>
           <button type="button" class="del" data-act="del" title="Șterge">🗑</button></div>` : ''}
       </div>`).join('') +
-      (edit ? '<label class="drop" data-act="drop"><b>📷</b><span><b style="font-size:1rem">Adaugă poze sau clipuri</b></span><small>Apasă sau trage fișierele aici · clipurile rulează fără sunet (max. 2 clipuri, 60 s, 40 MB)</small></label>' : '');
+      (edit ? '<label class="drop" data-act="drop"><b>📷</b><span><b style="font-size:1rem">Adaugă fotografii</b></span><small>Apasă sau trage imaginile aici (JPG, PNG, WEBP)</small></label>' : '');
     const drop = $('.drop');
     if (drop) {
       ['dragenter', 'dragover'].forEach(ev => drop.addEventListener(ev, e => { e.preventDefault(); drop.classList.add('over'); }));

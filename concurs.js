@@ -88,7 +88,7 @@
   const mediaSize = m => m.tagName === 'VIDEO' ? [m.videoWidth, m.videoHeight] : [m.naturalWidth, m.naturalHeight];
 
   /* ---------- Pregătirea fișierelor înainte de încărcare ---------- */
-  const VIDEO_TYPES = ['video/mp4', 'video/webm', 'video/quicktime'];
+  const VIDEO_TYPES = []; // clipurile video au fost scoase: doar poze
   const MAX_VIDEO_MB = 40, MAX_VIDEO_SEC = 60;
   function videoDuration(file) {
     return new Promise(ok => {
@@ -108,7 +108,7 @@
       const ext = file.type === 'video/webm' ? 'webm' : file.type === 'video/quicktime' ? 'mov' : 'mp4';
       return { blob: file, contentType: file.type, ext, kind: 'video' };
     }
-    if (!/^image\/(jpeg|png|webp)$/.test(file.type)) throw new Error(file.name + ': format neacceptat (poze JPG/PNG/WEBP sau clipuri MP4/WEBM/MOV)');
+    if (!/^image\/(jpeg|png|webp)$/.test(file.type)) throw new Error(file.name + ': se pot încărca doar poze (JPG, PNG sau WEBP)');
     let bmp;
     try { bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }); }
     catch (e) { bmp = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = URL.createObjectURL(file); }); }

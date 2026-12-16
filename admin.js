@@ -191,7 +191,7 @@
                 <button type="button" data-act="replace" title="Înlocuiește">🔄</button>
                 <button type="button" class="del" data-act="del" title="Șterge">🗑</button>
               </div></div>`).join('')}
-            <label class="drop" data-act="drop"><b>📷</b><span><b style="font-size:1rem">Adaugă poze sau clipuri</b></span><small>Apasă sau trage fișierele aici · clipurile rulează fără sunet (max. 2 clipuri, 60 s, 40 MB)</small></label>
+            <label class="drop" data-act="drop"><b>📷</b><span><b style="font-size:1rem">Adaugă fotografii</b></span><small>Apasă sau trage imaginile aici (JPG, PNG, WEBP)</small></label>
           </div>
           <div class="progress" hidden><i></i></div>
         </div>
