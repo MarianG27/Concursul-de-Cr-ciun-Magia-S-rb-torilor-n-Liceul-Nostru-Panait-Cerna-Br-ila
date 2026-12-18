@@ -4,9 +4,9 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#06351f">
-  <meta name="description" content="Concursul de Crăciun al Liceului Teoretic „Panait Cerna” Brăila – Magia Sărbătorilor în Liceul Nostru. Decorăm. Creăm. Câștigăm!">
+  <meta name="description" content="Rezultatele finale ale Concursului de Crăciun „Cea mai frumos ornată clasă”, ediția 2026 – Liceul Teoretic „Panait Cerna” Brăila.">
   <meta property="og:title" content="Concursul de Crăciun | Panait Cerna Brăila">
-  <meta property="og:description" content="Decorăm. Creăm. Câștigăm! Calendar, reguli și premii.">
+  <meta property="og:description" content="Concursul s-a încheiat! Descoperă câștigătorii ediției 2026.">
   <meta property="og:type" content="website">
   <title>Concursul de Crăciun | Panait Cerna Brăila</title>
   <link rel="icon" type="image/png" href="favicon.png">
@@ -14,8 +14,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Great+Vibes&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=20261216a">
-  <link rel="stylesheet" href="concurs.css?v=20261216a">
+  <link rel="stylesheet" href="style.css?v=20261218a">
+  <link rel="stylesheet" href="concurs.css?v=20261218a">
+  <link rel="stylesheet" href="rezultate.css?v=20261218a">
 </head>
 <body>
   <canvas id="snow" aria-hidden="true"></canvas>
@@ -31,10 +32,10 @@
   </header>
 
   <main>
-    <!-- HERO -->
+    <!-- HERO: concursul s-a încheiat -->
     <section class="hero" aria-labelledby="titlu">
-      <span class="eyebrow">Ediția 2026</span>
-      <h1 id="titlu" class="sr-only">Concursul de Crăciun – „Magia Sărbătorilor în Liceul Nostru”. Decorăm. Creăm. Câștigăm!</h1>
+      <span class="eyebrow">Ediția I · 2026</span>
+      <h1 id="titlu" class="sr-only">Concursul de Crăciun „Cea mai frumos ornată clasă” s-a încheiat. Descoperă câștigătorii ediției 2026!</h1>
       <div class="logo-frame">
         <img class="logo" src="logo.jpg"
              srcset="logo-small.jpg 560w, logo.jpg 1000w" sizes="(max-width: 560px) 94vw, 520px"
@@ -42,73 +43,121 @@
              alt="Concursul de Crăciun – Magia Sărbătorilor în Liceul Nostru. Decorăm. Creăm. Câștigăm!"
              fetchpriority="high">
       </div>
-      <p class="intro">Dragi elevi și profesori diriginți, transformați sala voastră de clasă într-un colț de poveste și câștigați titlul de <strong>„Cea mai frumos ornată clasă a liceului”</strong>!</p>
+      <div class="end-banner" role="status">
+        <span class="end-kicker">🎄 Concursul s-a încheiat! 🎄</span>
+        <strong>Descoperă câștigătorii ediției 2026!</strong>
+      </div>
+      <p class="intro">Mulțumim tuturor claselor care au transformat liceul într-un loc de poveste. Mai jos găsiți <strong>clasamentul juriului</strong>, rezultatele <strong>votului public</strong> și câștigătorii <strong>premiilor VIP</strong>.</p>
       <div class="cta-row">
-        <a class="cta-gold" href="vot.html"><span class="star" aria-hidden="true">⭐</span> Votează clasa preferată</a>
-        <a class="cta" href="#anunturi">Anunțuri importante <span aria-hidden="true">↓</span></a>
+        <a class="cta-gold" href="#rezultate"><span class="star" aria-hidden="true">🏆</span> Vezi rezultatele finale</a>
+        <a class="cta" href="vot.html">Galeria claselor <span aria-hidden="true">📷</span></a>
       </div>
     </section>
 
-    <!-- CÂȘTIGĂTOR (apare automat după validarea și publicarea rezultatelor) -->
-    <section class="section winner" id="castigator" hidden aria-live="polite"></section>
+    <!-- REZULTATE -->
+    <div id="rezultate" class="results-wrap">
+      <nav class="res-switch" aria-label="Rezultate">
+        <a href="#juriu" class="on">🏆 Clasamentul juriului</a>
+        <a href="#public">⭐ Votul publicului</a>
+        <a href="#vip">🎁 Premii VIP</a>
+      </nav>
 
-    <!-- COUNTDOWN -->
-    <section class="countdown reveal" aria-live="polite">
-      <p class="cd-label" id="cd-label">Următoarea etapă</p>
-      <p class="cd-name" id="cd-name">Înscrierea claselor</p>
-      <div class="cd-grid" id="cd-grid">
-        <div><b id="cd-d">0</b><span>zile</span></div>
-        <div><b id="cd-h">0</b><span>ore</span></div>
-        <div><b id="cd-m">0</b><span>min</span></div>
-        <div><b id="cd-s">0</b><span>sec</span></div>
+      <!-- CLASAMENTUL JURIULUI -->
+      <section class="section res reveal" id="juriu" aria-labelledby="t-juriu">
+        <h2 id="t-juriu"><span aria-hidden="true">✦</span> Clasamentul juriului <span aria-hidden="true">✦</span></h2>
+        <p class="res-sub">Punctajele finale acordate de juriu, ordonate descrescător.</p>
+        <div class="podium" id="podium" aria-label="Podiumul"></div>
+        <ol class="board" id="board-jury"></ol>
+        <div class="legend-cats" id="cats" aria-hidden="true"></div>
+      </section>
+
+      <!-- VOTUL PUBLICULUI -->
+      <section class="section res reveal" id="public" aria-labelledby="t-public">
+        <h2 id="t-public"><span aria-hidden="true">✦</span> Votul publicului <span aria-hidden="true">✦</span></h2>
+        <p class="res-sub">Premiul de popularitate, votat online cu conturile Google (un vot pe cont). Afișăm doar totalurile — datele votanților rămân private.</p>
+        <div class="pop-top" id="pop-top"></div>
+        <ol class="board" id="board-public"></ol>
+        <p class="res-note" id="pop-note"></p>
+      </section>
+
+      <!-- PREMII VIP -->
+      <section class="section res reveal" id="vip" aria-labelledby="t-vip">
+        <h2 id="t-vip"><span aria-hidden="true">✦</span> Câștigătorii premiilor VIP <span aria-hidden="true">✦</span></h2>
+        <div class="vip-grid">
+          <article class="vip-card">
+            <div class="vip-ic" aria-hidden="true">🚪</div>
+            <span class="vip-class">XI A</span>
+            <h3>Cea mai originală ușă</h3>
+            <p class="vip-ticket">O zi fără uniformă</p>
+          </article>
+          <article class="vip-card vip-star">
+            <div class="vip-ic" aria-hidden="true">⭐</div>
+            <span class="vip-class">X C</span>
+            <h3>Premiul de popularitate</h3>
+            <p class="vip-ticket">O zi fără ascultări și teste neanunțate</p>
+          </article>
+          <article class="vip-card">
+            <div class="vip-ic" aria-hidden="true">🌿</div>
+            <span class="vip-class">X B</span>
+            <h3>Cea mai eco clasă</h3>
+            <p class="vip-ticket">O oră de dirigenție „Movie &amp; Chill”, cu film și gustări</p>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <!-- GALERIA -->
+    <section class="section gallery-teaser reveal" id="galerie">
+      <h2><span aria-hidden="true">✦</span> Galeria foto <span aria-hidden="true">✦</span></h2>
+      <p>Revedeți toate clasele participante, cu fotografiile lor și insignele premiilor câștigate.</p>
+      <a class="cta-gold" href="vot.html">📷 Deschide galeria claselor</a>
+    </section>
+
+    <!-- ÎNCHEIERE -->
+    <section class="section finale reveal" id="final" aria-labelledby="t-final">
+      <h2 id="t-final"><span aria-hidden="true">✦</span> Afișul final <span aria-hidden="true">✦</span></h2>
+      <div class="poster" id="poster" role="img" aria-label="Afișul final cu rezultatele concursului">
+        <div class="poster-in">
+          <span class="poster-kicker">Liceul Teoretic „Panait Cerna” Brăila</span>
+          <strong class="poster-title">Cea mai frumos ornată clasă</strong>
+          <span class="poster-ed">Ediția I · Decembrie 2026 · Rezultate finale</span>
+          <div class="poster-podium">
+            <div class="pp p2"><b>🥈</b><span>X C</span><small>245 p</small></div>
+            <div class="pp p1"><b>🥇</b><span>XI A</span><small>249 p</small></div>
+            <div class="pp p3"><b>🥉</b><span>IX D</span><small>241 p</small></div>
+          </div>
+          <ul class="poster-list">
+            <li><span>⭐ Premiul de popularitate</span><b>X C</b></li>
+            <li><span>🚪 Cea mai originală ușă</span><b>XI A</b></li>
+            <li><span>🌿 Cea mai eco clasă</span><b>X B</b></li>
+            <li><span>🎖️ Mențiuni</span><b>X B · XI D · IX B</b></li>
+            <li><span>🏅 Premii speciale</span><b>XII D · IX A · XI B</b></li>
+          </ul>
+          <span class="poster-wish">Crăciun fericit!</span>
+        </div>
+      </div>
+
+      <div class="thanks">
+        <h3>Mulțumim!</h3>
+        <p><strong>Dragi elevi</strong>, ați transformat sălile de clasă în adevărate colțuri de poveste. Fiecare ghirlandă, fiecare ornament făcut de mână și fiecare prezentare au arătat cât de multă imaginație și spirit de echipă aveți.</p>
+        <p>Mulțumim <strong>profesorilor diriginți</strong> pentru sprijin și răbdare, <strong>membrilor juriului</strong> pentru timpul și atenția acordate fiecărei clase și <strong>conducerii liceului</strong> pentru încrederea cu care a susținut această primă ediție.</p>
+        <p>Mulțumim, de asemenea, tuturor celor care au votat și au trimis concursul mai departe.</p>
+      </div>
+
+      <div class="bottom">
+        <div class="plank">
+          <span>Coordonator</span>
+          <strong>Prof. Rădulescu Mihai</strong>
+        </div>
+        <p class="callout">Vă dorim sărbători fericite, liniște, bucurie și un An Nou plin de reușite! Ne revedem la ediția a doua!</p>
+        <button class="share" id="share" type="button">Trimite rezultatele mai departe <span aria-hidden="true">🎁</span></button>
       </div>
     </section>
 
-    <!-- ANUNȚURI IMPORTANTE -->
-    <section class="section announce reveal" id="anunturi">
-      <h2><span aria-hidden="true">✦</span> Anunțuri importante <span aria-hidden="true">✦</span></h2>
-      <div class="announce-banner">
-        <span class="kicker">Ediția I · Concursul de Crăciun</span>
-        <p>Concursul <strong>„Cea mai frumos ornată clasă”</strong> a intrat în</p>
-        <span class="straight">linie dreaptă!</span>
-      </div>
-      <div class="info-grid">
-        <article class="info-card">
-          <div class="ic" aria-hidden="true">🎄</div>
-          <div><h3>Termen ornare</h3>
-            <span class="big">15.12.2026</span>
-            <p>Ornarea claselor trebuie finalizată până la această dată.</p></div>
-        </article>
-        <article class="info-card">
-          <div class="ic" aria-hidden="true">⏰</div>
-          <div><h3>Începe jurizarea</h3>
-            <span class="big">16.12.2026 <small>ORA 10:00</small></span>
-            <p>Juriul vizitează pe rând clasele participante.</p></div>
-        </article>
-        <article class="info-card">
-          <div class="ic" aria-hidden="true">🎤</div>
-          <div><h3>Prezentarea clasei</h3>
-            <span class="big">3–5 minute</span>
-            <p>În fiecare clasă participantă trebuie să fie prezenți reprezentanți ai elevilor, care să realizeze prezentarea.</p></div>
-        </article>
-        <article class="info-card">
-          <div class="ic" aria-hidden="true">📋</div>
-          <div><h3>Criteriu de jurizare</h3>
-            <span class="big">Prezentarea contează</span>
-            <p>Prezentarea clasei ornate de Crăciun reprezintă unul dintre criteriile de jurizare.</p></div>
-        </article>
-        <article class="info-card wide">
-          <div class="ic" aria-hidden="true">📷</div>
-          <div><h3>Pentru șefii de clasă</h3>
-            <span class="big">Încărcați pozele clasei</span>
-            <p>Cu codul de 10 caractere primit de la organizatori, adăugați fotografiile și mesajul clasei pentru votul de popularitate.</p>
-            <a class="btn gold" href="clasa.html" style="margin-top:10px">Pagina șefului de clasă →</a></div>
-        </article>
-      </div>
-    </section>
-
-    <!-- CLASELE PARTICIPANTE -->
-    <section class="section reveal" id="clase">
+    <!-- ARHIVA EDIȚIEI 2026 -->
+    <details class="archive" id="arhiva">
+      <summary><span>📁 Arhiva ediției 2026</span><small>Clasele participante, calendarul și regulamentul</small></summary>
+    <section class="section arch-sec" id="clase">
       <h2><span aria-hidden="true">✦</span> Clasele participante <span aria-hidden="true">✦</span></h2>
       <div class="xtree" role="group" aria-label="Cele 10 clase în concurs, ca globuri în brad">
         <div class="xtree-star" aria-hidden="true">
@@ -161,8 +210,7 @@
       </div>
     </section>
 
-    <!-- CALENDAR -->
-    <section class="section reveal" id="calendar">
+    <section class="section arch-sec" id="calendar">
       <h2><span aria-hidden="true">✦</span> Calendarul competiției <span aria-hidden="true">✦</span></h2>
       <ol class="timeline">
         <li class="event" data-start="2026-12-01" data-end="2026-12-04" data-name="Înscrierea claselor">
@@ -203,8 +251,7 @@
       </ol>
     </section>
 
-    <!-- REGULI -->
-    <section class="section reveal" id="reguli">
+    <section class="section arch-sec" id="reguli">
       <h2><span aria-hidden="true">✦</span> Reguli de bază <span aria-hidden="true">✦</span></h2>
       <div class="rule-grid">
         <article class="rule">
@@ -230,42 +277,7 @@
       </div>
     </section>
 
-    <!-- PREMII -->
-    <section class="section reveal" id="premii">
-      <h2><span aria-hidden="true">✦</span> Premii și vouchere VIP <span aria-hidden="true">✦</span></h2>
-      <div class="prizes">
-        <article class="prize prize-main">
-          <div class="medal" aria-hidden="true">🥇</div>
-          <div><strong>Locurile I, II și III</strong><p>Diplome și premii speciale pentru clasă.</p></div>
-        </article>
-        <article class="prize">
-          <div class="medal" aria-hidden="true">🌿</div>
-          <div><strong>Mențiunea „Cea mai Eco clasă”</strong><p>Voucher VIP – O zi fără ascultare și teste neanunțate.</p></div>
-        </article>
-        <article class="prize">
-          <div class="medal" aria-hidden="true">🚪</div>
-          <div><strong>Mențiunea „Cea mai originală ușă”</strong><p>Voucher VIP – Ziua fără uniformă / Dress Code Tematic (Christmas Sweater Day).</p></div>
-        </article>
-        <article class="prize prize-pop" id="popularitate">
-          <div class="medal" aria-hidden="true">⭐</div>
-          <div><strong>Premiul de popularitate</strong><p>Votat online, direct pe acest site, cu contul Google (un singur vot pe cont). Voucher VIP – O oră de dirigenție Movie &amp; Chill, cu film și gustări.</p></div>
-          <div class="prize-actions">
-            <a class="cta-gold" href="vot.html"><span class="star" aria-hidden="true">⭐</span> Mergi la votare</a>
-            <span class="vote-chip" id="vote-chip" hidden><span class="dot"></span><span id="vote-chip-text"></span></span>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- FINAL -->
-    <section class="bottom reveal">
-      <div class="plank">
-        <span>Coordonator</span>
-        <strong>Prof. Rădulescu Mihai</strong>
-      </div>
-      <p class="callout">Pregătiți-vă ideile, adunați-vă echipa și aduceți magia Crăciunului în liceu!</p>
-      <button class="share" id="share" type="button">Trimite concursul mai departe <span aria-hidden="true">🎁</span></button>
-    </section>
+    </details>
   </main>
 
   <footer>
@@ -283,26 +295,10 @@
     </button>
   </div>
 
-  <script src="script.js?v=20261216a"></script>
+  <script src="script.js?v=20261218a"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <script src="config.js?v=20261216a"></script>
-  <script src="concurs.js?v=20261216a"></script>
-  <script>
-  /* Starea votării + câștigătorul pe pagina principală */
-  (async function () {
-    const K = window.Concurs; if (!K || !K.sb) return;
-    const st = await K.getState(); if (!st) return;
-    if (st.winner) await K.renderWinner(document.getElementById('castigator'), st);
-    const chip = document.getElementById('vote-chip'), txt = document.getElementById('vote-chip-text');
-    function upd() {
-      const s = K.statusAt(st); chip.hidden = false; chip.className = 'vote-chip ' + s;
-      if (st.winner) txt.textContent = 'Câștigătorul a fost anunțat! 🏆';
-      else if (s === 'before') { const t = K.splitTime(new Date(st.vote_start) - K.serverNow()); txt.textContent = `Votarea începe în ${t.d ? t.d + 'z ' : ''}${t.h}:${t.m}:${t.s}`; }
-      else if (s === 'open') txt.textContent = 'Votarea este deschisă acum';
-      else txt.textContent = 'Votarea s-a încheiat · rezultatele urmează să fie validate';
-    }
-    upd(); setInterval(upd, 1000);
-  })();
-  </script>
+  <script src="config.js?v=20261218a"></script>
+  <script src="concurs.js?v=20261218a"></script>
+  <script src="rezultate.js?v=20261218a"></script>
 </body>
 </html>

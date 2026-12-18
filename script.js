@@ -110,7 +110,7 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').match
   if (!btn) return;
   const original = btn.innerHTML;
   btn.addEventListener('click', async () => {
-    const data = { title: 'Concursul de Crăciun – Panait Cerna Brăila', text: 'Decorăm. Creăm. Câștigăm! Vezi calendarul, regulile și premiile.', url: location.href };
+    const data = { title: 'Concursul de Crăciun – Panait Cerna Brăila', text: 'Concursul de Crăciun s-a încheiat! Vezi câștigătorii ediției 2026.', url: location.href };
     try {
       if (navigator.share) { await navigator.share(data); return; }
       await navigator.clipboard.writeText(location.href);
